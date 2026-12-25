@@ -2,6 +2,10 @@
 
 A simple and user-friendly calculator web application built using Python and Flask.
 
+ ##live demo
+ 
+ https://tkinter-calculator-1.onrender.com
+
 ## ✨ Features
 - Addition, Subtraction, Multiplication and Division
 - Decimal calculations
