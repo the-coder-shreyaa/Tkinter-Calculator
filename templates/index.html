@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Calculator by Shreya</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+background:lightgreen;
+font-family:Arial;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+margin:0;
+}
+.calculator{
+background:#b8e6b8;
+padding:20px;
+width:310px;
+border-radius:15px;
+box-shadow:0 5px 15px #555;
+}
+h2{text-align:center;}
+#display{
+width:100%;
+height:65px;
+box-sizing:border-box;
+font-size:28px;
+text-align:right;
+background:pink;
+margin-bottom:12px;
+padding:10px;
+}
+.keys{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:8px;
+}
+button{
+height:60px;
+font-size:22px;
+background:orange;
+border:0;
+border-radius:8px;
+cursor:pointer;
+}
+.equal{background:lightgrey;}
+.clear{
+grid-column:span 4;
+background:yellow;
+}
+</style>
+</head>
+<body>
+<div class="calculator">
+<h2>Calculator by Shreya</h2>
+<input id="display" readonly>
+<div class="keys">
+<button onclick="press('7')">7</button>
+<button onclick="press('8')">8</button>
+<button onclick="press('9')">9</button>
+<button onclick="press('/')">/</button>
+<button onclick="press('4')">4</button>
+<button onclick="press('5')">5</button>
+<button onclick="press('6')">6</button>
+<button onclick="press('*')">*</button>
+<button onclick="press('1')">1</button>
+<button onclick="press('2')">2</button>
+<button onclick="press('3')">3</button>
+<button onclick="press('-')">-</button>
+<button onclick="press('0')">0</button>
+<button onclick="press('.')">.</button>
+<button class="equal" onclick="calculate()">=</button>
+<button onclick="press('+')">+</button>
+<button class="clear" onclick="clearDisplay()">Clear</button>
+</div>
+</div>
+<script>
+const display=document.getElementById("display");
+
+function press(value){
+if(display.value==="Error")display.value="";
+display.value+=value;
+}
+
+function clearDisplay(){
+display.value="";
+}
+
+async function calculate(){
+if(!display.value)return;
+try{
+const response=await fetch("/calculate",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({expression:display.value})
+});
+const data=await response.json();
+display.value=response.ok?data.result:data.error;
+}catch(error){
+display.value="Error";
+}
+}
+</script>
+</body>
+</html>
